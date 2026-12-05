@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "username": "admin",
+    "password_hash": "$5$rounds=535000$Z51zcFGKfoONl2Zq$wjQOC55W3TiboIxp5D2mueStmKb2E4FrH3xKwoaT0R9",
+    "role": "admin"
+  },
+  {
+    "id": 2,
+    "username": "teacher",
+    "password_hash": "$5$rounds=535000$lhSykgM.mZ9MUavX$.yH1g9ql.8ofZDQKNGFqN7XpcItUhv0qAe2CKbMNxv.",
+    "role": "user"
+  }
+]

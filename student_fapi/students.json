@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "name": "Asha Verma",
+    "age": 21,
+    "course": "AI",
+    "email": "asha@example.com",
+    "contact": "9876543210",
+    "city": "Mumbai",
+    "gender": "Female"
+  },
+  {
+    "id": 2,
+    "name": "Ravi Kumar",
+    "age": 24,
+    "course": "Data Science",
+    "email": "ravi@example.com",
+    "contact": "9123456789",
+    "city": "Delhi",
+    "gender": "Male"
+  },
+  {
+    "id": 3,
+    "name": "Meera Iyer",
+    "age": 19,
+    "course": "AI",
+    "email": "meera@example.com",
+    "contact": "9988776655",
+    "city": "Chennai",
+    "gender": "Female"
+  },
+  {
+    "id": 4,
+    "name": "Kabir Singh",
+    "age": 28,
+    "course": "Web Dev",
+    "email": "kabir@example.com",
+    "contact": "9871234560",
+    "city": "Bangalore",
+    "gender": "Male"
+  },
+  {
+    "id": 5,
+    "name": "Sara Thomas",
+    "age": 22,
+    "course": "Data Science",
+    "email": "sara@example.com",
+    "contact": "9765432100",
+    "city": "Kochi",
+    "gender": "Female"
+  },
+  {
+    "id": 6,
+    "name": "Arjun Mehta",
+    "age": 26,
+    "course": "AI",
+    "email": "arjun@example.com",
+    "contact": "9654321098",
+    "city": "Pune",
+    "gender": "Male"
+  },
+  {
+    "id": 7,
+    "name": "Priya Nair",
+    "age": 20,
+    "course": "Web Dev",
+    "email": "priya@example.com",
+    "contact": "9543210987",
+    "city": "Hyderabad",
+    "gender": "Female"
+  },
+  {
+    "id": 8,
+    "name": "Rohan Das",
+    "age": 31,
+    "course": "Data Science",
+    "email": "rohand124@gmail.com",
+    "contact": "9432109876",
+    "city": "Kolkata",
+    "gender": "Male"
+  }
+]

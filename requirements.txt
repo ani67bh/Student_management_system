@@ -1,0 +1,40 @@
+numpy
+pandas
+seaborn
+python-dotenv
+pydantic
+requests
+fastapi
+uvicorn
+sock
+pydantic[email]
+#python_pydantic
+
+# Core Data Science Stack
+jupyter>=1.0.0
+
+# Web Frameworks
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0
+streamlit>=1.25.0
+
+# HTTP Clients
+httpx>=0.24.0
+requests>=2.31.0
+
+# Utilities
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+python-dotenv>=1.0.0
+
+# Optional: Additional ML Libraries (for future modules)
+# scikit-learn>=1.3.0
+# langchain>=0.1.0
+# openai>=1.0.0
+matplotlib>=3.8.0
+seaborn>=0.12.0
+
+
+fastapi>=0.100      # the web framework
+uvicorn>=0.23       # the server that runs the app
+pydantic>=2.0       # data validation (comes with fastapi; version 2 is needed for model_dump() and pattern=)
