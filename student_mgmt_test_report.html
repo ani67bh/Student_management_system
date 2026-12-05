@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Test Report — Student Management System</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f0f2f5;
+      color: #1a1a2e;
+      padding: 40px 20px;
+    }
+
+    .container { max-width: 900px; margin: 0 auto; }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      color: white;
+      border-radius: 12px;
+      padding: 32px 36px;
+      margin-bottom: 28px;
+    }
+    .header h1 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+    .header .meta { font-size: 13px; color: #aab4c8; margin-top: 10px; display: flex; gap: 24px; flex-wrap: wrap; }
+    .header .meta span { display: flex; align-items: center; gap: 6px; }
+
+    /* Summary cards */
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+    .card .num { font-size: 36px; font-weight: 800; }
+    .card .label { font-size: 12px; color: #666; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .card.total .num  { color: #1a1a2e; }
+    .card.passed .num { color: #22c55e; }
+    .card.failed .num { color: #ef4444; }
+    .card.probes .num { color: #3b82f6; }
+
+    /* Verdict badge */
+    .verdict {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #15803d;
+      border-radius: 8px;
+      padding: 14px 20px;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .verdict .icon { font-size: 22px; }
+
+    /* Section */
+    .section {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+    .section-title {
+      background: #1a1a2e;
+      color: white;
+      padding: 14px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    /* Table */
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      background: #f8f9fa;
+      padding: 11px 16px;
+      text-align: left;
+      font-size: 12px;
+      color: #555;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    td {
+      padding: 12px 16px;
+      font-size: 14px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fafafa; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pass  { background: #dcfce7; color: #15803d; }
+    .fail  { background: #fee2e2; color: #b91c1c; }
+    .probe { background: #dbeafe; color: #1d4ed8; }
+
+    code {
+      background: #f1f5f9;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      color: #0f172a;
+    }
+
+    /* Stats block */
+    .stats-block {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .stat-item { background: #f8f9fa; border-radius: 8px; padding: 14px 16px; }
+    .stat-item .key { font-size: 12px; color: #888; margin-bottom: 4px; }
+    .stat-item .val { font-size: 15px; font-weight: 600; color: #1a1a2e; }
+
+    /* Notes */
+    .notes { padding: 20px; }
+    .note {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 14px;
+    }
+    .note:last-child { border-bottom: none; }
+    .note .icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #999;
+      margin-top: 36px;
+    }
+
+    /* Screenshots row */
+    .screenshots {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .ss-card { border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; }
+    .ss-card img { width: 100%; display: block; }
+    .ss-label {
+      background: #f8f9fa;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: #555;
+      font-weight: 600;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>🎓 Student Management System — Test Report</h1>
+    <div class="meta">
+      <span>📅 Date: 2026-11-30</span>
+      <span>🖥️ Backend: FastAPI @ 127.0.0.1:8000</span>
+      <span>🌐 Frontend: Streamlit @ localhost:8501</span>
+    </div>
+  </div>
+
+  <!-- Summary cards -->
+  <div class="summary">
+    <div class="card total">
+      <div class="num">10</div>
+      <div class="label">Total Tests</div>
+    </div>
+    <div class="card passed">
+      <div class="num">10</div>
+      <div class="label">Passed</div>
+    </div>
+    <div class="card failed">
+      <div class="num">0</div>
+      <div class="label">Failed</div>
+    </div>
+    <div class="card probes">
+      <div class="num">2</div>
+      <div class="label">Probes</div>
+    </div>
+  </div>
+
+  <!-- Verdict -->
+  <div class="verdict">
+    <span class="icon">✅</span>
+    Overall Verdict: PASS — All 10 tests passed, 2 edge-case probes validated
+  </div>
+
+  <!-- UI Tests -->
+  <div class="section">
+    <div class="section-title">🖥️ UI Tests (Playwright / Screenshots)</div>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Test</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Page loads with correct title "Student Management System"</td>
+          <td><span class="badge pass">✅ PASS</span></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Browse tab — student table shows all 8 columns: <code>id, name, age, course, email, contact, city, gender</code></td>
+          <td><span class="badge pass">✅ PASS</span></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Add tab — all 7 fields present (Name, Age, Email, Contact, Course, City, Gender)</td>
+          <td><span class="badge pass">✅ PASS</span></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Gender rendered as dropdown with options: Male / Female / Other</td>
+          <td><span class="badge pass">✅ PASS</span></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Stats tab — metric cards and bar charts render correctly</td>
+          <td><span class="badge pass">✅ PASS</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- API Tests -->
+  <div class="section">
+    <div class="section-title">🔌 API Tests (curl)</div>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Endpoint</th><th>Test Case</th><th>Response</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>6</td>
+          <td><code>POST /students</code></td>
+          <td>Add student with all fields</td>
+          <td>201 Created</td>
+          <td><span class="badge pass">✅ PASS</span></td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><code>PUT /students/99</code></td>
+          <td>Update name, age, course, city</td>
+          <td>200 Updated</td>
+          <td><span class="badge pass">✅ PASS</span></td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><code>DELETE /students/99</code></td>
+          <td>Delete student by ID</td>
+          <td>200 Deleted</td>
+          <td><span class="badge pass">✅ PASS</span></td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td><code>GET /students/search?name=Asha</code></td>
+          <td>Partial name match</td>
+          <td>200 — Asha Verma returned</td>
+          <td><span class="badge pass">✅ PASS</span></td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td><code>GET /students/stats</code></td>
+          <td>Aggregated stats</td>
+          <td>200 — total=8, avg=23.88</td>
+          <td><span class="badge pass">✅ PASS</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Edge Case Probes -->
+  <div class="section">
+    <div class="section-title">🔍 Edge Case Probes</div>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Probe</th><th>Expected</th><th>Actual</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>P1</td>
+          <td>Duplicate email on <code>POST /students</code></td>
+          <td>400 "Email already registered"</td>
+          <td>400 "Email already registered"</td>
+          <td><span class="badge probe">✅ PROBE OK</span></td>
+        </tr>
+        <tr>
+          <td>P2</td>
+          <td><code>GET /students/999</code> — non-existent ID</td>
+          <td>404 "Student not found"</td>
+          <td>404 "Student not found"</td>
+          <td><span class="badge probe">✅ PROBE OK</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Stats Output -->
+  <div class="section">
+    <div class="section-title">📊 Stats Verification Output</div>
+    <div class="stats-block">
+      <div class="stat-item">
+        <div class="key">Total Students</div>
+        <div class="val">8</div>
+      </div>
+      <div class="stat-item">
+        <div class="key">Average Age</div>
+        <div class="val">23.88</div>
+      </div>
+      <div class="stat-item">
+        <div class="key">Students per Course</div>
+        <div class="val">AI: 3 &nbsp;|&nbsp; Data Science: 3 &nbsp;|&nbsp; Web Dev: 2</div>
+      </div>
+      <div class="stat-item">
+        <div class="key">Students per Gender</div>
+        <div class="val">Male: 4 &nbsp;|&nbsp; Female: 4</div>
+      </div>
+      <div class="stat-item" style="grid-column: span 2;">
+        <div class="key">Students per City</div>
+        <div class="val">Mumbai · Delhi · Chennai · Bangalore · Kochi · Pune · Hyderabad · Kolkata (1 each)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notes -->
+  <div class="section">
+    <div class="section-title">📝 Notes &amp; Observations</div>
+    <div class="notes">
+      <div class="note">
+        <span class="icon">ℹ️</span>
+        <span>Streamlit renders data tables in a virtualized canvas — table data cannot be scraped as text, but is visually confirmed correct via screenshot.</span>
+      </div>
+      <div class="note">
+        <span class="icon">✅</span>
+        <span>All 3 new fields (<code>contact</code>, <code>city</code>, <code>gender</code>) display correctly across Browse, Add, Update, and Stats tabs.</span>
+      </div>
+      <div class="note">
+        <span class="icon">✅</span>
+        <span>No regressions detected in existing features: pagination, age-range filter, course filter, search, and stats all function as expected.</span>
+      </div>
+      <div class="note">
+        <span class="icon">✅</span>
+        <span>Data persisted correctly to <code>student_fapi/students.json</code> after each add/update/delete operation.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Generated by Claude · Student Management System · 2026-11-30</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+model,score,tokens
+claude-3,0.95,240
+gpt-4,0.92,310
+gemini,0.88,280
