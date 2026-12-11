@@ -77,6 +77,13 @@ Browse · Search · Stats · Add · Update · Delete
 - Reads ANTHROPIC_API_KEY from `.env` file or prompts at startup
 - Prompt caching on system prompt
 
+## RAG Agent (student_rag2.py)
+- Powered by LangChain + Claude (`claude-sonnet-4-6`)
+- Retrieval: BM25 keyword search (`rank_bm25`) — no ML model, works on Python 3.15
+- Reads directly from `students.json` — no backend server needed
+- Requires only `ANTHROPIC_API_KEY`
+- Run: `.venv/bin/python student_rag2.py`
+
 ## Rules
 - Do not switch to a database unless explicitly asked — storage is `students.json` / `users.json`
 - Gender must always be a dropdown: Male / Female / Other
